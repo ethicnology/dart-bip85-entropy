@@ -264,6 +264,24 @@ void main() {
         expect(resultFromPath, equals(TestValues.pwdBase85));
       });
 
+      test('produces same output for Nostr derivation', () {
+        const path = "m/83696968'/9000'/1'/1'";
+        final hardenedPath = Bip85HardenedPath(path);
+
+        final resultFromPath = Bip85Entropy.deriveFromRawPath(
+          xprvBase58: TestValues.masterKey,
+          path: path,
+        );
+
+        final resultFromHardenedPath = Bip85Entropy.deriveFromHardenedPath(
+          xprvBase58: TestValues.masterKey,
+          path: hardenedPath,
+        );
+
+        expect(resultFromPath, equals(resultFromHardenedPath));
+        expect(resultFromPath, equals(TestValues.nostr_1_1_nsec));
+      });
+
       test('produces same output for custom application derivation', () {
         const path = "m/83696968'/0'/0'";
         final hardenedPath = Bip85HardenedPath(path);

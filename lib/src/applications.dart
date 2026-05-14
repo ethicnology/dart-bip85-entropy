@@ -28,6 +28,8 @@ class Bip85Application {
         return XprvApplication();
       case 828365:
         return RsaApplication();
+      case 9000:
+        return NostrApplication();
       default:
         return CustomApplication._(number: number);
     }
@@ -181,6 +183,23 @@ class XprvApplication extends Bip85Application {
 /// BIP85 application for deriving RSA keys (application number 828365).
 class RsaApplication extends Bip85Application {
   const RsaApplication() : super._(number: 828365);
+}
+
+/// BIP85 application for deriving Nostr private keys (application number 9000).
+///
+/// Path: `m/83696968'/9000'/{identity}'/{accountIndex}'`. The 32-byte derived
+/// entropy is the Nostr secret key, encoded as `nsec` (Bech32) per NIP19.
+class NostrApplication extends Bip85Application {
+  const NostrApplication() : super._(number: 9000);
+
+  /// Parses a BIP85 Nostr derivation path and returns the identity and account index.
+  static ({int identity, int accountIndex}) parsePath(String path) {
+    final components = Bip85Application.parsePathComponents(
+      path: path,
+      application: NostrApplication(),
+    );
+    return (identity: components[0], accountIndex: components[1]);
+  }
 }
 
 /// Custom BIP85 application with a user-defined application number.

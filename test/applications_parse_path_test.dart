@@ -59,6 +59,30 @@ void main() {
       expect(result.index, equals(0));
     });
 
+    test('NostrApplication parsePath', () {
+      const path = "m/83696968'/9000'/1'/2'";
+      final result = NostrApplication.parsePath(path);
+
+      expect(result.identity, equals(1));
+      expect(result.accountIndex, equals(2));
+    });
+
+    test('NostrApplication parsePath without prefix', () {
+      const path = "9000'/7'/42'";
+      final result = NostrApplication.parsePath(path);
+
+      expect(result.identity, equals(7));
+      expect(result.accountIndex, equals(42));
+    });
+
+    test('NostrApplication parsePath without app number', () {
+      const path = "2'/1'";
+      final result = NostrApplication.parsePath(path);
+
+      expect(result.identity, equals(2));
+      expect(result.accountIndex, equals(1));
+    });
+
     test('MnemonicApplication parsePath without prefix', () {
       const path = "39'/1'/24'/5'";
       final result = MnemonicApplication.parsePath(path);

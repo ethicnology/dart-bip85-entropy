@@ -61,4 +61,24 @@ class TestValues {
   static const String dice_entropy =
       '5e41f8f5d5d9ac09a20b8a5797a3172b28c806aead00d27e36609e2dd116a59176a738804236586f668da8a51b90c708a4226d7f92259c69f64c51124b6f6cd2';
   static const List<int> diceRolls = [1, 0, 0, 2, 0, 1, 5, 5, 2, 4];
+
+  // Nostr application 9000' — official BIP85 v2.1.0 test vectors.
+
+  /// m/83696968'/9000'/1'/1' — first 32 bytes of the BIP85 HMAC output.
+  static const String nostr_1_1_entropy =
+      '552ad1d578fe1bc927cec9612651652b07c52dde4017911bc23bc953568075ff';
+  static const String nostr_1_1_nsec =
+      'nsec1254dr4tclcdujf7we9sjv5t99vru2tw7gqtezx7z80y4x45qwhlsmxapst';
+
+  /// m/83696968'/9000'/1'/2'
+  static const String nostr_1_2_entropy =
+      '4fd36c0061a65db375b4350f44bb62a6d7f716ee93bd0f59887ac50b35fa8b96';
+  static const String nostr_1_2_nsec =
+      'nsec1flfkcqrp5ewmxad5x585fwmz5mtlw9hwjw7s7kvg0tzskd063wtq34wlgr';
+
+  /// m/83696968'/9000'/2'/1'
+  static const String nostr_2_1_entropy =
+      'b2d3b48992d46f98beac0196c4e258417087e467dbec1503342785368f4402c2';
+  static const String nostr_2_1_nsec =
+      'nsec1ktfmfzvj63he304vqxtvfcjcg9cg0er8m0kp2qe5y7zndr6yqtpq7q5y44';
 }

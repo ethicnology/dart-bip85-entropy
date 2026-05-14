@@ -10,6 +10,7 @@ import 'xprv.dart' as xprv;
 import 'hex.dart' as hex_utils;
 import 'pwd_base64.dart' as pwd_base64;
 import 'pwd_base85.dart' as pwd_base85;
+import 'nostr.dart' as nostr;
 import 'derive_from_path.dart' as derive_from_path;
 
 /// Main class for deriving deterministic entropy from BIP32 extended private keys
@@ -140,4 +141,33 @@ class Bip85Entropy {
       index: index,
     );
   }
+
+  /// Derives a Nostr private key using BIP85 (application 9000').
+  ///
+  /// Path: `m/83696968'/9000'/{identity}'/{accountIndex}'`. Returns the 32-byte
+  /// key encoded as a Bech32 `nsec` string per NIP19.
+  ///
+  /// Per the spec, `identity = 0` is reserved for future protocol use and
+  /// `accountIndex = 0` is reserved across all identities for key management;
+  /// usable keys start at `identity >= 1` and `accountIndex >= 1`. This method
+  /// will still derive zero-indexed children — enforcing the convention is the
+  /// caller's responsibility.
+  static String deriveNostr({
+    required String xprvBase58,
+    required int identity,
+    required int accountIndex,
+  }) {
+    return nostr.deriveNostr(
+      xprvBase58: xprvBase58,
+      identity: identity,
+      accountIndex: accountIndex,
+    );
+  }
+
+  /// Encodes a 32-byte Nostr private key as a Bech32 `nsec` string per NIP19.
+  ///
+  /// Useful for callers that already hold a raw secret key (e.g. derived
+  /// outside BIP85) and just need the canonical NIP19 representation.
+  /// Throws [Bip85Exception] if [keyBytes] is not exactly 32 bytes.
+  static String nsecEncode(Uint8List keyBytes) => nostr.nsecEncode(keyBytes);
 }
