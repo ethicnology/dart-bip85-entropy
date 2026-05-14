@@ -14,6 +14,7 @@ A pure Dart implementation of [BIP85](https://github.com/bitcoin/bips/blob/maste
 - [ ] **RSA**
 - [ ] **RSA GPG**
 - [ ] **DICE**
+- [x] **Nostr (nsec)**
 
 ## Quick Start
 
@@ -114,7 +115,21 @@ void main() {
     "derivation path: ${Bip85Entropy.pathPrefix}/${HexApplication().number}'/${16}'/${1}'",
   );
 
-  // 5. Custom Application Example
+  // 5. Nostr (nsec) Generation
+  print('\n🟣 Nostr');
+  print('-' * 40);
+
+  final nsec = Bip85Entropy.deriveNostr(
+    xprvBase58: masterKey,
+    identity: 1,
+    accountIndex: 1,
+  );
+  print('Nsec (identity=1, account=1): $nsec');
+  print(
+    "derivation path: ${Bip85Entropy.pathPrefix}/${NostrApplication().number}'/${1}'/${1}'",
+  );
+
+  // 6. Custom Application Example
   print('\nCustom Application');
   print('-' * 40);
 

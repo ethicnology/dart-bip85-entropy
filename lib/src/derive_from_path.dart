@@ -46,6 +46,13 @@ String deriveFromPath({required String xprvBase58, required String path}) {
         pwdLen: params.pwdLen,
         index: params.index,
       );
+    case NostrApplication():
+      final params = NostrApplication.parsePath(path);
+      return Bip85Entropy.deriveNostr(
+        xprvBase58: xprvBase58,
+        identity: params.identity,
+        accountIndex: params.accountIndex,
+      );
     case CustomApplication():
       final params = CustomApplication.parsePath(path);
       final hexEntropy = hex.encode(

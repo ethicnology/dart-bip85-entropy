@@ -1,6 +1,6 @@
 name: bip85_entropy
 description: A pure Dart implementation of BIP85 - Deterministic Entropy
-version: 1.0.2
+version: 1.1.0
 repository: https://github.com/ethicnology/dart-bip85-entropy
 homepage: https://github.com/ethicnology/dart-bip85-entropy
 
@@ -14,7 +14,13 @@ dependencies:
   convert: ^3.1.1
   bip39_mnemonic: ^4.0.1
   base85: ^1.0.4
-  
+  # NIP-19 bech32 encoding for the Nostr application; tracks dart-nostr
+  # develop until 2.0.0 publishes to pub.dev.
+  nostr:
+    git:
+      url: https://github.com/ethicnology/dart-nostr.git
+      ref: develop
+
 
 dev_dependencies:
   lints: ^5.0.0
