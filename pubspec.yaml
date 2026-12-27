@@ -1,6 +1,6 @@
 name: bip85_entropy
 description: A pure Dart implementation of BIP85 - Deterministic Entropy
-version: 1.0.2
+version: 1.0.3
 repository: https://github.com/ethicnology/dart-bip85-entropy
 homepage: https://github.com/ethicnology/dart-bip85-entropy
 
@@ -10,7 +10,7 @@ environment:
 # Add regular dependencies here.
 dependencies:
   bip32_keys: ^3.1.1
-  pointycastle: ^3.9.1
+  pointycastle: ">=3.9.1 <5.0.0"
   convert: ^3.1.1
   bip39_mnemonic: ^4.0.1
   base85: ^1.0.4
